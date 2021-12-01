@@ -8,6 +8,7 @@ The various types of devices compatible with Toit are listed below
 | --------------- | --------------- | --------------- | --------------- |
 | ESP32-DEVKITC-32D | https://www.digikey.com/en/products/detail/espressif-systems/ESP32-DEVKITC-32D/9356990 | None | TBD |
 | ESP32 Development Board Dual Core | https://www.banggood.com/ESP32-Development-Board-WiFi+bluetooth-Ultra-Low-Power-Consumption-Dual-Cores-ESP-32-ESP-32S-Board-p-1109512.html?cur_warehouse=CN&rmmds=search | None | TBD |
+| M5Stack Core2 ESP32 Development Kit | https://shop.m5stack.com/products/m5stack-core2-esp32-iot-development-kit https://eu.mouser.com/new/m5stack/m5stack-core2-iot-dev-kit/ | None | TBD |
 
 
 
