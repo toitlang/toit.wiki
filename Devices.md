@@ -10,7 +10,7 @@ The various types of devices compatible with Toit are listed below.
 | ESP32 Development Board Dual Core | https://www.banggood.com/ESP32-Development-Board-WiFi+bluetooth-Ultra-Low-Power-Consumption-Dual-Cores-ESP-32-ESP-32S-Board-p-1109512.html?cur_warehouse=CN&rmmds=search | None | TBD |
 | M5Stack Core2 ESP32 Development Kit | https://shop.m5stack.com/products/m5stack-core2-esp32-iot-development-kit https://eu.mouser.com/new/m5stack/m5stack-core2-iot-dev-kit/ | None | TBD |
 | PyCom GPy | https://www.digikey.dk/product-detail/en/pycom-ltd/GPY/1871-1010-ND/7721848 | Follow special steps to flash | TBD |
-
+| Heltec WiFi kit 32 | https://heltec.org/project/wifi-kit-32/ | Only supported by OSS Toit. Requires `sdkconfig` change to support 26MHz frequency (search for `XTAL_FREQ`) | TBD |
 
 ### Unsupported models
 
