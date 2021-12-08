@@ -19,3 +19,4 @@ The types of devices known **not** to be compatible with Toit are listed below.
 | Device model | Where to buy | Comments | Photo |
 | --------------- | --------------- | --------------- | --------------- |
 | ESP8266 | https://www.espressif.com/en/products/socs/esp8266 | None | TBD |
+| ESP32-S2-Saola-1 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s2/hw-reference/esp32s2/user-guide-saola-1-v1.2.html# | None | TBD |
