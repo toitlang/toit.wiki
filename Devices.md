@@ -11,6 +11,7 @@ The various types of devices compatible with Toit are listed below.
 | M5Stack Core2 ESP32 Development Kit | https://shop.m5stack.com/products/m5stack-core2-esp32-iot-development-kit https://eu.mouser.com/new/m5stack/m5stack-core2-iot-dev-kit/ | None | TBD |
 | PyCom GPy | https://www.digikey.dk/product-detail/en/pycom-ltd/GPY/1871-1010-ND/7721848 | Follow special steps to flash | TBD |
 | Heltec WiFi kit 32 | https://heltec.org/project/wifi-kit-32/ | Only supported by OSS Toit. Requires `sdkconfig` change to support 26MHz frequency (search for `XTAL_FREQ`) | TBD |
+| ESP32-Ethernet-Kit-A_v1.2 | [Espressif's Doc](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-ethernet-kit.html) | This device exposes two COM ports. The first one is for JTAG and the second one is for flashing. When user selects the first COM port provisioning freezes at 0%. The user must restart the process and select the second COM port which works. | TBD |
 
 ### Unsupported models
 
