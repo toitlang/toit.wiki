@@ -3,7 +3,7 @@ Tips and tricks on how to debug code related to the Toit framework.
 # Running Specific Tests
 One can run individual test using the `ctest` command:
 ```
-cd build/host/tests
+cd build/host
 ctest --verbose -R test_name
 ```
 `ctest` does some matching, so the test name doesn't need to be complete.
