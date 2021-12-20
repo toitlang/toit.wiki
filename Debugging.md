@@ -11,4 +11,4 @@ ctest --verbose -R test_name
 The `--verbose` flag also gives the full command line that was used to run the command.
 Note that some tests require to be run from specific locations. Generally, we only have two important locations, though: the root of the checkout, or the directory the test is in.
 
-`make test` discovers the test, so make sure to run `make test` before running individual tests.
+`make tools` discovers the test, so make sure to run `make tools` before running individual tests.
