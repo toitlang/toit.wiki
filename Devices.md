@@ -4,21 +4,27 @@
  
 The various types of devices compatible with Toit are listed below.
 
-| Device model | Where to buy | Comments | Photo |
-| --------------- | --------------- | --------------- | --------------- |
-| ESP32-DEVKITC-32D | https://www.digikey.com/en/products/detail/espressif-systems/ESP32-DEVKITC-32D/9356990 | None | TBD |
-| ESP32 Development Board Dual Core | https://www.banggood.com/ESP32-Development-Board-WiFi+bluetooth-Ultra-Low-Power-Consumption-Dual-Cores-ESP-32-ESP-32S-Board-p-1109512.html?cur_warehouse=CN&rmmds=search | None | TBD |
-| M5Stack Core2 ESP32 Development Kit | https://shop.m5stack.com/products/m5stack-core2-esp32-iot-development-kit https://eu.mouser.com/new/m5stack/m5stack-core2-iot-dev-kit/ | None | TBD |
-| PyCom GPy | https://www.digikey.dk/product-detail/en/pycom-ltd/GPY/1871-1010-ND/7721848 | Follow special steps to flash | TBD |
-| Heltec WiFi kit 32 | https://heltec.org/project/wifi-kit-32/ | Only supported by OSS Toit. Requires `sdkconfig` change to support 26MHz frequency (search for `XTAL_FREQ`) | TBD |
-| ESP32-Ethernet-Kit-A_v1.2 | [Espressif's Doc](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-ethernet-kit.html) | This device exposes two COM ports. The first one is for JTAG and the second one is for flashing. When user selects the first COM port provisioning freezes at 0%. The user must restart the process and select the second COM port which works. | TBD |
-| M5 Atom Switch | [link](https://shop.m5stack.com/products/atom-hub-switch-kit) | Might need lower baud rates, and thus can't be flashed with the console.toit.io. | TBD |
+| Device | Comments |
+| --------------- | --------------- |
+| [ESP32-WROOM-32](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/hw-reference/modules-and-boards.html#esp32-wroom-32) | Can be flashed with a [programmer](https://www.amazon.com/Programming-Burning-Fixture-Development-Without/dp/B07FP95KM6). |
+| [ESP32-WROVER](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/hw-reference/modules-and-boards.html#esp32-wrover-series) | Extra PSRAM is not yet supported. Can be flashed with a [programmer](https://www.amazon.com/Programming-Burning-Fixture-Development-Without/dp/B07FP95KM6). |
+| [ESP32-DevKitC v1 / ESP-32S](https://www.banggood.com/ESP32-Development-Board-WiFi+bluetooth-Ultra-Low-Power-Consumption-Dual-Cores-ESP-32-ESP-32S-Board-Geekcreit-for-Arduino-products-that-work-with-official-Arduino-boards-p-1109512.html) | Flashing can be unreliable. Might need to press the 'boot' button or [add a capacitor](https://randomnerdtutorials.com/solved-failed-to-connect-to-esp32-timed-out-waiting-for-packet-header/) |
+| [ESP32-DevKitC v4](https://www.espressif.com/en/products/devkits/esp32-devkitc) | All dual core models (but not the ESP32-SOLO-1) are supported. However, extra features (like PSRAM) might not be supported. |
+| [ESP32-Ethernet-Kit-A_v1.2](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-ethernet-kit.html) | This device exposes two COM ports. The first one is for JTAG and the second one is for flashing. When user selects the first COM port provisioning freezes at 0%. The user must restart the process and select the second COM port which works. |
+| [ESP32-CAM](https://www.espressif.com/en/news/ESP32_CAM) | Camera and extra RAM not yet supported. Difficult to flash. Requires an external flasher (or a different dev-board) to flash. |
+| [M5 Atom Switch](https://shop.m5stack.com/products/atom-hub-switch-kit) | Might need lower baud rates, and thus can't be flashed with the console.toit.io. |
+| [M5Core2](https://shop.m5stack.com/products/m5stack-core2-esp32-iot-development-kit) | Read the [discussion](https://github.com/toitlang/toit/discussions/5) to see how to use its peripherals. |
+| [PyCom GPy](https://pycom.io/product/gpy/) | Follow special steps to flash |
+| [Heltec WiFi Kit 32](https://heltec.org/project/wifi-kit-32/) | Only supported by OSS Toit. Requires `sdkconfig` change to support 26MHz frequency (search for `XTAL_FREQ`) |
+| [FireBeetle ESP32-E](https://www.dfrobot.com/product-2231.html) | Uses the ch340 USB-to-serial chip, which needs a [driver-update on macos](https://github.com/WCHSoftGroup/ch34xser_macos). |
+| [Olimex DevKit-LiPo](https://www.olimex.com/Products/IoT/ESP32/ESP32-DevKit-LiPo/open-source-hardware) | Open-hardware, with LiPo battery support. |
+| [Olimex ESP32-POE](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE/open-source-hardware)[-ISO](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/open-source-hardware) | Open-hardware. Requires lower baud rate when flashing. Ethernet might work with OSS Toit, but requires an `sdkconfig` change. |
 
 ### Unsupported models
 
 The types of devices known **not** to be compatible with Toit are listed below.
 
-| Device model | Where to buy | Comments | Photo |
-| --------------- | --------------- | --------------- | --------------- |
-| ESP8266 | https://www.espressif.com/en/products/socs/esp8266 | None | TBD |
-| ESP32-S2-Saola-1 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s2/hw-reference/esp32s2/user-guide-saola-1-v1.2.html# | None | TBD |
+| Device | Comments |
+| --------------- | --------------- | 
+| [ESP8266](https://www.espressif.com/en/products/socs/esp8266) | Not powerful enough. |
+| [ESP32-S2](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/open-source-hardware) | Only single core. All boards using this module, like the [ESP32-S2-DevKitC-1](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s2/hw-reference/esp32s2/user-guide-s2-devkitc-1.html) or the [ESP32-S2-Saola-1](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s2/hw-reference/esp32s2/user-guide-saola-1-v1.2.html), are not supported. |
