@@ -12,6 +12,7 @@ The various types of devices compatible with Toit are listed below.
 | [ESP32-DevKitC v4](https://www.espressif.com/en/products/devkits/esp32-devkitc) | All dual core models (but not the ESP32-SOLO-1) are supported. However, extra features (like PSRAM) might not be supported. |
 | [ESP32-Ethernet-Kit-A_v1.2](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-ethernet-kit.html) | This device exposes two COM ports. The first one is for JTAG and the second one is for flashing. When user selects the first COM port provisioning freezes at 0%. The user must restart the process and select the second COM port which works. |
 | [ESP32-CAM](https://www.espressif.com/en/news/ESP32_CAM) | Camera and extra RAM [not yet supported](https://github.com/toitlang/toit/issues/218). Difficult to flash. Requires an external flasher (or a different dev-board) to flash. |
+| [WeMos D1 R32](https://community.platformio.org/t/wemos-d1-r32-any-users/15304) | Wroom based. Supported. |
 | [M5 Atom Switch](https://shop.m5stack.com/products/atom-hub-switch-kit) | Might need lower baud rates, and thus can't be flashed with the console.toit.io. |
 | [M5Core2](https://shop.m5stack.com/products/m5stack-core2-esp32-iot-development-kit) | Read the [discussion](https://github.com/toitlang/toit/discussions/5) to see how to use its peripherals. |
 | [PyCom GPy](https://pycom.io/product/gpy/) | Follow special steps to flash |
