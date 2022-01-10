@@ -15,7 +15,7 @@ The various types of devices compatible with Toit are listed below.
 | [ESP32-CAM](https://www.espressif.com/en/news/ESP32_CAM) | Camera and extra RAM [not yet supported](https://github.com/toitlang/toit/issues/218). Difficult to flash. Requires an external flasher (or a different dev-board) to flash. |
 | [WeMos D1 R32](https://community.platformio.org/t/wemos-d1-r32-any-users/15304) | Wroom based. Supported. |
 | [M5 Atom Switch](https://shop.m5stack.com/products/atom-hub-switch-kit) | Might need lower baud rates, and thus can't be flashed with the console.toit.io. |
-| [M5Core2](https://shop.m5stack.com/products/m5stack-core2-esp32-iot-development-kit) | Read the [discussion](https://github.com/toitlang/toit/discussions/5) to see how to use its peripherals. |
+| [M5Core2](https://shop.m5stack.com/products/m5stack-core2-esp32-iot-development-kit) | Uses the ch340 USB-to-serial chip, which needs a [driver-update on macos](https://github.com/WCHSoftGroup/ch34xser_macos). Read the [discussion](https://github.com/toitlang/toit/discussions/5) to see how to use its peripherals. |
 | [PyCom GPy](https://pycom.io/product/gpy/) | Follow special steps to flash |
 | [Heltec WiFi Kit 32](https://heltec.org/project/wifi-kit-32/) | Only supported by OSS Toit. Requires `sdkconfig` change to support 26MHz frequency (search for `XTAL_FREQ`) |
 | [FireBeetle ESP32-E](https://www.dfrobot.com/product-2231.html) | Uses the ch340 USB-to-serial chip, which needs a [driver-update on macos](https://github.com/WCHSoftGroup/ch34xser_macos). |
