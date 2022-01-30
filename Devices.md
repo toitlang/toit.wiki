@@ -22,7 +22,9 @@ The various types of devices compatible with Toit are listed below.
 | [Heltec WiFi Kit 32](https://heltec.org/project/wifi-kit-32/) | Only supported by OSS Toit. |
 | [FireBeetle ESP32-E](https://www.dfrobot.com/product-2231.html) | Uses the ch340 USB-to-serial chip, which needs a [driver-update on macos](https://github.com/WCHSoftGroup/ch34xser_macos). |
 | [Olimex DevKit-LiPo](https://www.olimex.com/Products/IoT/ESP32/ESP32-DevKit-LiPo/open-source-hardware) | Open-hardware, with LiPo battery support. |
-| [Olimex ESP32-POE](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE/open-source-hardware)[-ISO](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/open-source-hardware) | Open-hardware. Requires lower baud rate when flashing. Ethernet might work with OSS Toit, but requires an `sdkconfig` change. |
+| [Olimex ESP32-POE](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE/open-source-hardware)[-ISO](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/open-source-hardware) | Open-hardware. Requires lower baud rate when flashing and therefore doesn't work with the web-based flashing tool. |
+| [Lilygo TTGO Wristband](http://www.lilygo.cn/claprod_view.aspx?TypeId=21&Id=1282&FId=t28:21:28) | Requires lower baud rate when flashing, and therefore doesn't work with the web-based flashing tool. |
+| [Lilygo TTGO T7](http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=1258) | Requires lower baud rate when flashing, and therefore doesn't work with the web-based flashing tool.  Uses the ch340 USB-to-serial chip, which needs a [driver-update on macos](https://github.com/WCHSoftGroup/ch34xser_macos). |
 
 ### Unsupported models
 
