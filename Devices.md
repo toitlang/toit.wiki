@@ -20,7 +20,8 @@ The various types of devices compatible with Toit are listed below.
 | [M5 Stamp-Pico](https://docs.m5stack.com/en/core/stamp_pico) | Requires an external flasher (or a different dev-board) to flash. Note that M5's [ESP32-Downloader](https://docs.m5stack.com/en/tool/usb_downloader) might use the CH92102 chip which requires a [driver-update on macos](https://github.com/WCHSoftGroup/ch34xser_macos). M5 also has a "Driver Installation" section on the [USB Downloader page](https://docs.m5stack.com/en/tool/usb_downloader). |
 | [PyCom GPy](https://pycom.io/product/gpy/) | Follow special steps to flash |
 | [Heltec WiFi Kit 32](https://heltec.org/project/wifi-kit-32/) | Only supported by OSS Toit. |
-| [FireBeetle ESP32-E](https://www.dfrobot.com/product-2231.html) | Uses the ch340 USB-to-serial chip, which needs a [driver-update on macos](https://github.com/WCHSoftGroup/ch34xser_macos). |
+| [FireBeetle ESP32-E](https://www.dfrobot.com/product-2231.html) | SKU:DFR0654 Uses the ch340 USB-to-serial chip, which needs a [driver-update on macos](https://github.com/WCHSoftGroup/ch34xser_macos). |
+| [FireBeetle ESP32](https://www.dfrobot.com/product-1590.html) | SKU:DFR0478 Uses the ch340 USB-to-serial chip, which needs a [driver-update on macos](https://github.com/WCHSoftGroup/ch34xser_macos). |
 | [Olimex DevKit-LiPo](https://www.olimex.com/Products/IoT/ESP32/ESP32-DevKit-LiPo/open-source-hardware) | Open-hardware, with LiPo battery support. |
 | [Olimex ESP32-POE](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE/open-source-hardware)[-ISO](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/open-source-hardware) | Open-hardware. Requires lower baud rate when flashing and therefore doesn't work with the web-based flashing tool. |
 | [Lilygo TTGO Wristband](http://www.lilygo.cn/claprod_view.aspx?TypeId=21&Id=1282&FId=t28:21:28) | Requires lower baud rate when flashing, and therefore doesn't work with the web-based flashing tool. |
