@@ -4,6 +4,8 @@
  
 The various types of devices compatible with Toit are listed below.
 
+Note that the web-based flash-tool (https://console.toit.io/serial) may not work for all devices, and can have different experiences depending on the operating system. If your device should be supported but doesn't work with the web-based tool, download the executable and flash from the command-line.
+
 | Device | Comments |
 | --------------- | --------------- |
 | [ESP32-WROOM-32](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/hw-reference/modules-and-boards.html#esp32-wroom-32) | Can be flashed with a [programmer](https://www.amazon.com/Programming-Burning-Fixture-Development-Without/dp/B07FP95KM6). |
@@ -15,6 +17,7 @@ The various types of devices compatible with Toit are listed below.
 | [ESP32-Ethernet-Kit-A_v1.2](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-ethernet-kit.html) | This device exposes two COM ports. The first one is for JTAG and the second one is for flashing. When user selects the first COM port provisioning freezes at 0%. The user must restart the process and select the second COM port which works. |
 | [ESP32-CAM](https://www.espressif.com/en/news/ESP32_CAM) | Camera and extra RAM [not yet supported](https://github.com/toitlang/toit/issues/218). Difficult to flash. Requires an external flasher (or a different dev-board) to flash. |
 | [AZ-Delivery ESP-32 Dev Kit C V4](https://www.az-delivery.de/en/products/esp-32-dev-kit-c-v4) | Supported. Can not be flashed with console.toit.io |
+| [AZ-Delivery ESP32 D1 NodeMCU](https://www.az-delivery.de/en/products/esp32-d1-mini) | Supported. |
 | [WeMos D1 R32](https://community.platformio.org/t/wemos-d1-r32-any-users/15304) | Wroom based. Supported. |
 | [M5 Atom Switch](https://shop.m5stack.com/products/atom-hub-switch-kit) | Might need lower baud rates, and thus can't be flashed with the console.toit.io. |
 | [M5Core2](https://shop.m5stack.com/products/m5stack-core2-esp32-iot-development-kit) | Uses the ch340 USB-to-serial chip, which needs a [driver-update on macos](https://github.com/WCHSoftGroup/ch34xser_macos). Read the [discussion](https://github.com/toitlang/toit/discussions/5) to see how to use its peripherals. |
