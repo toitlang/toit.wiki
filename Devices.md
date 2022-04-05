@@ -17,7 +17,7 @@ Note that the web-based flash-tool (https://console.toit.io/serial) may not work
 | [ESP32-PICO-Kit v4](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-pico-kit.html#get-started-pico-kit-v4-board-front) | Supported. |
 | [ESP32-Ethernet-Kit-A_v1.2](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-ethernet-kit.html) | This device exposes two COM ports. The first one is for JTAG and the second one is for flashing. When user selects the first COM port provisioning freezes at 0%. The user must restart the process and select the second COM port which works. |
 | [ESP32-CAM](https://www.espressif.com/en/news/ESP32_CAM) | Camera and extra RAM [not yet supported](https://github.com/toitlang/toit/issues/218). Difficult to flash. Requires an external flasher (or a different dev-board) to flash. |
-| [AZ-Delivery ESP-32 Dev Kit C V4](https://www.az-delivery.de/en/products/esp-32-dev-kit-c-v4) | Supported. Can not be flashed with console.toit.io |
+| [AZ-Delivery ESP-32 Dev Kit C V4](https://www.az-delivery.de/en/products/esp-32-dev-kit-c-v4) | Supported. Some users have reported difficulties flashing with console.toit.io |
 | [AZ-Delivery ESP32 D1 NodeMCU](https://www.az-delivery.de/en/products/esp32-d1-mini) | Supported. |
 | [WeMos D1 R32](https://community.platformio.org/t/wemos-d1-r32-any-users/15304) | Wroom based. Supported. |
 | [M5 Atom Switch](https://shop.m5stack.com/products/atom-hub-switch-kit) | Might need lower baud rates, and thus can't be flashed with the console.toit.io. |
