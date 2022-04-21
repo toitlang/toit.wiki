@@ -30,6 +30,7 @@ Note that the web-based flash-tool (https://console.toit.io/serial) may not work
 | [FireBeetle ESP32](https://www.dfrobot.com/product-1590.html) | SKU:DFR0478 Uses the ch340 USB-to-serial chip, which needs a [driver-update on macos](https://github.com/WCHSoftGroup/ch34xser_macos). |
 | [Olimex DevKit-LiPo](https://www.olimex.com/Products/IoT/ESP32/ESP32-DevKit-LiPo/open-source-hardware) | Open-hardware, with LiPo battery support. |
 | [Olimex ESP32-POE](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE/open-source-hardware)[-ISO](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/open-source-hardware) | Open-hardware. Requires lower baud rate when flashing and therefore doesn't work with the web-based flashing tool. |
+| [Olimex Gateway](https://www.olimex.com/Products/IoT/ESP32/ESP32-GATEWAY/open-source-hardware) | Open-hardware. Ethernet requires an [sdkconfig change](https://github.com/toitlang/toit/blob/aab72c85324a04fd12e6a64286c9177b985c286c/lib/net/ethernet.toit#L43) which can only be done with the open-source version. |
 | [Lilygo TTGO Wristband](http://www.lilygo.cn/claprod_view.aspx?TypeId=21&Id=1282&FId=t28:21:28) | Requires lower baud rate when flashing, and therefore doesn't work with the web-based flashing tool. |
 | [Lilygo TTGO T7](http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=1258) | Requires lower baud rate when flashing, and therefore doesn't work with the web-based flashing tool.  Uses the ch340 USB-to-serial chip, which needs a [driver-update on macos](https://github.com/WCHSoftGroup/ch34xser_macos). |
 
