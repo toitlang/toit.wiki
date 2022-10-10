@@ -11,7 +11,8 @@ ctest --verbose -R test_name
 The `--verbose` flag also gives the full command line that was used to run the command.
 Note that some tests require to be run from specific locations. Generally, we only have two important locations, though: the root of the checkout, or the directory the test is in.
 
-`make tools` discovers the test, so make sure to run `make tools` before running individual tests.
+Tests are discovered by CMake with a glob. New tests are only discovered if cmake is rerun.
+You can force a cmake regeneration with `make rebuild-cmake` (but a lot of other make targets will automatically do that too).
 
 ## GDB
 Compile the Toit executable with `-O0` and in debug mode:
