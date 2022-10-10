@@ -25,3 +25,15 @@ By default the compiler is run with `fork` (to release its memory when it's done
 ```
 gdb --args build/host/sdk/bin/toit.run -Xno_fork hello.toit
 ```
+
+## Valgrind
+Valgrind is great at detecting some of the typical C++ mistakes (uninitialized memory and such). It can also detect memory leaks.
+
+It is recommended to compile the Toit executables in debug mode (see the GDB section).
+
+Since the compiler does not release memory (it is a short-running process and relies on fork to clean everything up), that can introduce a lot of false positives. When looking for memory leaks, it is recommend to start from snapshots so that the compiler isn't invoked.
+
+```
+build/host/sdk/bin/toit.compiler -w out.snapshot hello.toit
+valgrind build/host/sdk/bin/toit.run out.snapshot
+```
