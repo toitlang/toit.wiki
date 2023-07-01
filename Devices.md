@@ -4,8 +4,6 @@
  
 The various types of devices compatible with Toit are listed below.
 
-Note that the web-based flash-tool (https://console.toit.io/serial) may not work for all devices, and can have different experiences depending on the operating system. If your device should be supported but doesn't work with the web-based tool, download the executable and flash from the command-line.
-
 | Device | Comments |
 | --------------- | --------------- |
 | [ESP32-WROOM-32](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/hw-reference/modules-and-boards.html#esp32-wroom-32) | Can be flashed with a [programmer](https://www.amazon.com/Programming-Burning-Fixture-Development-Without/dp/B07FP95KM6). |
@@ -17,11 +15,11 @@ Note that the web-based flash-tool (https://console.toit.io/serial) may not work
 | [ESP32-PICO-Kit v4](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-pico-kit.html#get-started-pico-kit-v4-board-front) | Supported. |
 | [ESP32-Ethernet-Kit-A_v1.2](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-ethernet-kit.html) | This device exposes two COM ports. The first one is for JTAG and the second one is for flashing. When user selects the first COM port provisioning freezes at 0%. The user must restart the process and select the second COM port which works. |
 | [ESP32-CAM](https://www.espressif.com/en/news/ESP32_CAM) | Camera and extra RAM [not yet supported](https://github.com/toitlang/toit/issues/218). Difficult to flash. Requires an external flasher (or a different dev-board) to flash. |
-| [AZ-Delivery ESP-32 Dev Kit C V4](https://www.az-delivery.de/en/products/esp-32-dev-kit-c-v4) | Supported. Some users have reported difficulties flashing with console.toit.io |
+| [AZ-Delivery ESP-32 Dev Kit C V4](https://www.az-delivery.de/en/products/esp-32-dev-kit-c-v4) | Supported. |
 | [AZ-Delivery ESP32 D1 Mini NodeMCU](https://www.az-delivery.de/en/products/esp32-d1-mini) | Supported. However, some revisions of this device use the 4B2X regulator which is severely underpowered and leads to brownouts when the WiFi is initialized (see the comments at the [Amazon product page](https://www.amazon.de/-/en/AZDelivery-Bluetooth-Internet-Development-Compatible/dp/B08BTR1DCQ)). |
 | [KeeYees Mini](https://www.amazon.fr/gp/product/B08TBPBJGV/) | Supported. |
 | [WeMos D1 R32](https://community.platformio.org/t/wemos-d1-r32-any-users/15304) | Wroom based. Supported. |
-| [M5 Atom Switch](https://shop.m5stack.com/products/atom-hub-switch-kit) | Might need lower baud rates, and thus can't be flashed with the console.toit.io. |
+| [M5 Atom Switch](https://shop.m5stack.com/products/atom-hub-switch-kit) | Needs lower baud rates (115200). |
 | [M5Core2](https://shop.m5stack.com/products/m5stack-core2-esp32-iot-development-kit) | Uses the ch340 USB-to-serial chip, which needs a [driver-update on macos](https://github.com/WCHSoftGroup/ch34xser_macos). Read the [discussion](https://github.com/toitlang/toit/discussions/5) to see how to use its peripherals. |
 | [M5 Stamp-Pico](https://docs.m5stack.com/en/core/stamp_pico) | Requires an external flasher (or a different dev-board) to flash. Note that M5's [ESP32-Downloader](https://docs.m5stack.com/en/tool/usb_downloader) might use the CH92102 chip which requires a [driver-update on macos](https://github.com/WCHSoftGroup/ch34xser_macos). M5 also has a "Driver Installation" section on the [USB Downloader page](https://docs.m5stack.com/en/tool/usb_downloader). |
 | [PyCom GPy](https://pycom.io/product/gpy/) | For toit.io needs a manual claiming step. Use the command-line tool and provision with the `--skip-claim` flag: `toit serial provision -p wifi.ssid="MY_SSID" -p wifi.password="my_password" --skip-claim`. Then claim the device in a separate step: `toit device claim HARDWARE_ID`. When using the "monitor" functionality, use the `--attach` flag: `toit serial monitor --attach`. With Jaguar use the `--attach` flag for `jag monitor`. |
