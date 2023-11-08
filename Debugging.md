@@ -37,3 +37,52 @@ Since the compiler does not release memory (it is a short-running process and re
 build/host/sdk/bin/toit.compiler -w out.snapshot hello.toit
 valgrind build/host/sdk/bin/toit.run out.snapshot
 ```
+
+## JTAG
+We will use an FT2232H (or FT2232HL, where "L" stands for "lead free") together with OpenOCD. The FT232H should also work. It's the same chip as the FT2232H but has only one channel.
+
+The FT2232H boards are relatively cheap (~$15 on aliexpress), and the FT232H boards are usually below $10.
+
+Connect:
+- AD0 - GPIO13 (TCK)
+- AD1 - GPIO12 (TD1)
+- AD2 - GPIO15 (TD2)
+- AD3 - GPIO14 (TMS)
+- GND - GND
+
+Paste the following content into a `ft2232hl.cfg` (or `ft232h.cfg`):
+```
+# See https://www.allaboutcircuits.com/technical-articles/getting-started-with-openocd-using-ft2232h-adapter-for-swd-debugging/
+# for an explanation of these configuration entries.
+interface ftdi
+# Update these numbers with the ones given by lsusb.
+ftdi_vid_pid 0x0403 0x6010
+ftdi_channel 0
+# just TCK TDI TDO TMS, no reset
+# This line and comment comes from https://www.esp32.com/viewtopic.php?t=15952#p60800
+ftdi_layout_init 0x0038 0x003b
+# ESP only supports jtag.
+transport select jtag
+adapter_khz 200
+```
+
+Start openocd:
+``` bash
+# The 'target/esp32.cfg' is part of openocd and on its "configuration-path".
+openocd -f ft2232hl.cfg -f target/esp32.cfg
+```
+If the wiring is correct you should see:
+```
+...
+Info : JTAG tap: esp32.cpu0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+Info : JTAG tap: esp32.cpu1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
+...
+```
+
+If not, check your wiring.
+
+Run the `xtensa-esp32-elf-gdb` (from the 'toit' checkout so that the sources are mapped).
+```
+(gdb) file build/esp32/toit.elf
+(gdb) target extended-remote localhost:3333
+```
