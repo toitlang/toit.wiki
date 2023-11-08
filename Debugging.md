@@ -81,8 +81,29 @@ Info : JTAG tap: esp32.cpu1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica)
 
 If not, check your wiring.
 
-Run the `xtensa-esp32-elf-gdb` (in the 'toit' checkout so that the sources are mapped).
+Run the `xtensa-esp32-elf-gdb` inside the 'toit' checkout so that the sources are mapped.
 ```
 (gdb) file build/esp32/toit.elf
 (gdb) target extended-remote localhost:3333
+```
+
+The esp-idf has the following GDB commands in its source:
+```
+# Add Python GDB extensions
+python
+import sys
+sys.path = {sys_path}
+import freertos_gdb
+end
+...
+set confirm off
+  add-symbol-file {boot_elf}
+set confirm on
+...
+# Connect to the default openocd-esp port and break on app_main()
+target remote :3333
+monitor reset halt
+flushregs
+thbreak app_main
+continue
 ```
