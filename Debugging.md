@@ -81,7 +81,7 @@ Info : JTAG tap: esp32.cpu1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica)
 
 If not, check your wiring.
 
-Run the `xtensa-esp32-elf-gdb` (from the 'toit' checkout so that the sources are mapped).
+Run the `xtensa-esp32-elf-gdb` (in the 'toit' checkout so that the sources are mapped).
 ```
 (gdb) file build/esp32/toit.elf
 (gdb) target extended-remote localhost:3333
