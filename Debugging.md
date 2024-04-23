@@ -90,7 +90,7 @@ CONFIG_ESP_SYSTEM_PANIC_GDBSTUB=y
 CONFIG_ESP_DEBUG_OCDAWARE=y
 ```
 
-* `CONFIG_ESP_SYSTEM_PANIC_GDBSTUB` starts a GDB stub when a panic is encountered allowing you to debug the exact location where things went wrong.
+* `CONFIG_ESP_SYSTEM_PANIC_GDBSTUB` starts a GDB stub when a panic is encountered allowing you to debug the exact location where things went wrong. Disconnect GDB first, and then, when the message "Setting breakpoint at ..." has been printed, connect with your GDB.
 * `CONFIG_ESP_DEBUG_OCDAWARE` stops the ESP from rebooting when it encounters a panic.
 
 ### Running gdb
