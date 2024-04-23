@@ -39,6 +39,8 @@ valgrind build/host/sdk/bin/toit.run out.snapshot
 ```
 
 ## JTAG
+
+### Setup
 We will use an FT2232H (or FT2232HL, where "L" stands for "lead free") together with OpenOCD. The FT232H should also work. It's the same chip as the FT2232H but has only one channel.
 
 The FT2232H boards are relatively cheap (~$15 on aliexpress), and the FT232H boards are usually below $10.
@@ -81,10 +83,34 @@ Info : JTAG tap: esp32.cpu1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica)
 
 If not, check your wiring.
 
-Run the `xtensa-esp32-elf-gdb` inside the 'toit' checkout so that the sources are mapped.
+### sdkconfig
+If you are debugging crashes, consider the following sdkconfigs:
 ```
-(gdb) file build/esp32/toit.elf
-(gdb) target extended-remote localhost:3333
+CONFIG_ESP_SYSTEM_PANIC_GDBSTUB=y
+CONFIG_ESP_DEBUG_OCDAWARE=y
+```
+
+* `CONFIG_ESP_SYSTEM_PANIC_GDBSTUB` starts a GDB stub when a panic is encountered allowing you to debug the exact location where things went wrong.
+* `CONFIG_ESP_DEBUG_OCDAWARE` stops the ESP from rebooting when it encounters a panic.
+
+### Running gdb
+
+Run the `xtensa-esp32-elf-gdb` inside the 'toit' checkout so that the sources are mapped.
+
+Usually you want to start with the following commands:
+```
+set remote hardware-watchpoint-limit 2
+file build/esp32/toit.elf
+target extended-remote localhost:3333
+```
+
+Useful commands:
+```
+mon reset halt  # Reset the chip and keep the CPUS halted.
+maintenance flush register-cache  # (After 'mon reset halt').
+```
+```
+thb app_main  # insert a temporary hardware breakpoint at 'app_main'
 ```
 
 The esp-idf has the following GDB commands in its source:
