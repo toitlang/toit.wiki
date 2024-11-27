@@ -52,6 +52,17 @@ Connect:
 - AD3 - GPIO14 (TMS)
 - GND - GND
 
+On my board
+![PXL_20241127_133140931](https://github.com/user-attachments/assets/70e028d9-b7ed-42b7-b140-02c8dffd20eb)
+the pins are as follows:
+- AD0 - orange
+- AD1 - yellow
+- AD2 - green
+- AD3 - blue
+- GND - black
+
+![PXL_20241127_133054343](https://github.com/user-attachments/assets/b6bc808f-7904-4281-9d32-c8bf1489e3e0)
+
 Paste the following content into a `ft2232hl.cfg` (or `ft232h.cfg`):
 ```
 # See https://www.allaboutcircuits.com/technical-articles/getting-started-with-openocd-using-ft2232h-adapter-for-swd-debugging/
@@ -64,6 +75,7 @@ ftdi_channel 0
 # This line and comment comes from https://www.esp32.com/viewtopic.php?t=15952#p60800
 ftdi_layout_init 0x0038 0x003b
 # ESP only supports jtag.
+
 transport select jtag
 adapter_khz 200
 ```
