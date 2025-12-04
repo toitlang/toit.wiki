@@ -40,6 +40,13 @@ valgrind build/host/sdk/bin/toit.run out.snapshot
 
 ## JTAG
 
+### Setup for built-in JTAG (esp32c6 and other newer chips)
+Install Espressif's openocd. On Arch: `openocd-esp32-bin`.
+
+Copy https://github.com/espressif/openocd-esp32/blob/master/contrib/60-openocd.rules to /etc/udev/rules.d/60-openocd.rules.
+
+Continue at "Start openocd" below.
+
 ### Setup
 We will use an FT2232H (or FT2232HL, where "L" stands for "lead free") together with OpenOCD. The FT232H should also work. It's the same chip as the FT2232H but has only one channel.
 
@@ -80,17 +87,29 @@ transport select jtag
 adapter_khz 200
 ```
 
+### Start openocd
+
 Start openocd:
 ``` bash
 # The 'target/esp32.cfg' is part of openocd and on its "configuration-path".
 openocd -f ft2232hl.cfg -f target/esp32.cfg
 ```
+or for built-in JTAG (not sure why I need the 'sudo').
+```
+sudo openocd -f board/esp32c6-builtin.cfg
+```
+
 If the wiring is correct you should see:
 ```
 ...
 Info : JTAG tap: esp32.cpu0 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
 Info : JTAG tap: esp32.cpu1 tap/device found: 0x120034e5 (mfg: 0x272 (Tensilica), part: 0x2003, ver: 0x1)
 ...
+```
+or (built-in)
+```
+...
+Info : Listening on port 3333 for gdb connections
 ```
 
 If not, check your wiring.
